@@ -955,3 +955,28 @@ Lo hizo Oscar Ynchaustegui el 2026-11-22, con Claude. Lo revisa Sebastián Carmo
 - Pruebas: `py -m pytest -q` con los cambios del punto 3: **386 pasan, 0 fallan y 79 se saltan**. Con los cambios guardados en `git stash`, el resultado era el mismo (386 y 79), así que las 79 pruebas que se saltan no vienen de este encargo.
 - Búsqueda en el repositorio de los prefijos de las claves publicable y secreta de Supabase y del nombre del rol de servicio: solo aparecen como texto de instrucciones o de validación (README, `.env.example`, `prototipo/generar-config.mjs`, `supabase/probar_en_supabase.py`, dos pruebas y una entrada anterior de esta bitácora), y en ningún caso con un valor de clave.
 - **No se verificó:** que el video en Google Drive esté compartido con «cualquier persona con el enlace»; el sitio en un celular real; qué publica hoy el proyecto antiguo `bodega-prototipo`; el proyecto `bodega-portal`, que todavía no se crea.
+
+---
+
+## Encargo 38. Especificación de robustecimiento y permisos
+
+**Autor.** Asistente de IA, 30 de noviembre de 2026. Rama `feature/avance8-docs`.
+
+**Objetivo.** Documentar las reglas de validación que respaldan la PoC, distinguir las operaciones implementadas de las pendientes y entregar una matriz de permisos sobre la guía como especificación.
+
+**Instrucción entregada.**
+- Contexto: `docs/poc-supabase.md`, `supabase/funciones.sql`, `supabase/acceso.sql` y el formato de esta bitácora.
+- Intención: documentar reglas y mensajes respaldados; preparar una matriz de cuatro roles por cuatro acciones como especificación; registrar cuatro pruebas de rotura y revisar el historial en busca de credenciales.
+- Restricciones: permanecer en la rama actual, no hacer pull, no cambiar código, hacer un solo commit local y no hacer push.
+
+**Respuesta obtenida.**
+- Se crearon `docs/robustecimiento.md` y `docs/permisos.md`. El primero documenta las reglas, el estado de las operaciones y cinco intentos con resultados respaldados o marcados «No verificado». El segundo contiene las cuatro pruebas de rotura fijadas por Diego, el SQL actual y la matriz aprobada como especificación.
+- La especificación asigna permisos por rol y acción, pero aún no está implementada: la lectura sigue abierta y no hay inicio de sesión.
+
+**Qué se aceptó y qué se corrigió.**
+- Se dejó explícito que la validación del rol `jefe_bodega` en `preparar_guia` no autentica a quien llama: el identificador lo envía la pantalla.
+- Diego aprobó la matriz como especificación y revisó manualmente las seis líneas con forma de URL PostgreSQL: eran plantillas con `<referencia-del-proyecto>` y `<servidor-del-pooler>`, o direcciones locales sin contraseña. Resultado: **0 credenciales reales en el historial**. Los patrones `sb_secret_`, clave privada PEM, `AKIA` y `eyJ` dieron cero.
+- Se corrigió la entrada para indicar que las seis URL sí fueron revisadas y que eran ejemplos sin credenciales reales; no se imprimieron sus valores.
+- No se modificó código ni SQL.
+
+**Cómo se verificó.** Se contrastaron reglas y mensajes con `docs/poc-supabase.md` y `supabase/funciones.sql`, y los permisos con `supabase/acceso.sql`, `docs/historias.md` y `docs/etica.md`. Para las cuatro variables (`SERVICE_ROLE_KEY`, `SECRET_KEY`, `PRIVATE_KEY`, `PASSWORD`), se buscó en `git log -p` un valor de al menos 20 caracteres con `grep -c`; los cuatro conteos fueron 0. No se imprimieron coincidencias ni valores. Se revisó el diff y se enmendó el commit existente; no se hizo push.
