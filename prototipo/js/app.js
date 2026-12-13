@@ -88,6 +88,20 @@
     };
   }
 
+  /* Una orden con cambios registrados tiene alguna linea que ya no es vigente */
+  function tieneCambios(o) {
+    return o.detalle_orden.some(function (l) { return !l.vigente; });
+  }
+
+  /* True si lo escrito en P1 es lo que la orden ya tiene: mismo tipo, motivo o modalidad y los mismos SKU (en cualquier orden) */
+  function formIgualAOrden(f, skus) {
+    var actual = formDeOrden(f.id_orden);
+    if (f.tipo_movimiento !== actual.tipo_movimiento) return false;
+    if (f.tipo_movimiento === 'despacho' ? f.modalidad !== actual.modalidad : f.motivo_retiro !== actual.motivo_retiro) return false;
+    var vigentesActuales = actual.listado.split('\n').filter(function (s) { return s; });
+    return skus.slice().sort().join('|') === vigentesActuales.sort().join('|');
+  }
+
   /* ---------- Reglas de validacion (capa del navegador) ---------- */
 
   function parsearListado(texto) {
@@ -282,6 +296,7 @@
       var ayuda = document.getElementById('skus-ayuda');
 
       selOrden.addEventListener('change', function () {
+        estado.errores = {};   // un aviso de otra orden (por ejemplo, "ya tiene la guía") no se arrastra a esta
         estado.form = formDeOrden(Number(selOrden.value));
         render('orden');
       });
@@ -316,11 +331,21 @@
           return;
         }
 
+        /* Cargar de nuevo una orden con cambios registrados borraria ese registro (lo hace la base). Si la lista es la
+           que la orden ya tiene, solo se abre la orden, sin escribir; si es otra, no se carga y se avisa. */
+        var conCambios = tieneCambios(orden(f.id_orden));
+        var misma = conCambios && formIgualAOrden(f, p.skus);
+        if (conCambios && !misma) {
+          marcar(area, 'Esta orden ya tiene cambios registrados. Cargar otra lista los borraría. Presiona Reiniciar demo para volver a empezar.');
+          area.focus();
+          return;
+        }
+
         estado.ocupado = true;
         botonCargando(document.getElementById('cargar'), 'Cargando…');
         document.getElementById('cancelar').disabled = true;
 
-        window.API.cargarPedido(f, p.skus).then(function (r) {
+        (misma ? Promise.resolve({}) : window.API.cargarPedido(f, p.skus)).then(function (r) {
           if (r.error) return fallo(r.error, ['orden', 'tipo', 'modalidad', 'motivo_retiro', 'skus']);
           return window.API.leerPedido(f.id_orden).then(function (lectura) {
             if (lectura.error) return fallo(lectura.error, ['orden']);
@@ -385,7 +410,7 @@
 
     return '<li class="' + clases + '">' +
       '<div><div class="sku">' + esc(l.sku_informado) + '</div>' +
-      '<div class="desc">' + esc(e ? e.descripcion : '— (no se encuentra)') + '</div></div>' +
+      '<div class="desc">' + esc(e ? e.descripcion : (resultadoDe(l) === 'pendiente' ? '— (aún sin validar)' : '— (no se encuentra)')) + '</div></div>' +
       '<span class="pastilla ' + pastilla[0] + '">' + esc(pastilla[1]) + '</span>' +
       (detalle ? '<p class="detalle">' + esc(detalle) + '</p>' : '') + textoCambio + '</li>';
   }
@@ -628,7 +653,12 @@
             estado.pedido = l.datos;
             estado.p3 = null;
             estado.aviso = 'Cambio guardado. Presiona Validar para revisar la línea nueva.';
-            ir('p2');
+            // la orden cambio en la base: se actualiza el catalogo y el formulario de P1 para que Volver muestre lo vigente
+            return window.API.leerCatalogo().then(function (c) {
+              if (!c.error) catalogo = c.datos;
+              estado.form = formDeOrden(estado.pedido.orden.id_orden);
+              ir('p2');
+            });
           });
         });
       });
