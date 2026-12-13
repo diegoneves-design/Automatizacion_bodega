@@ -980,3 +980,27 @@ Lo hizo Oscar Ynchaustegui el 2026-11-22, con Claude. Lo revisa Sebastián Carmo
 - No se modificó código ni SQL.
 
 **Cómo se verificó.** Se contrastaron reglas y mensajes con `docs/poc-supabase.md` y `supabase/funciones.sql`, y los permisos con `supabase/acceso.sql`, `docs/historias.md` y `docs/etica.md`. Para las cuatro variables (`SERVICE_ROLE_KEY`, `SECRET_KEY`, `PRIVATE_KEY`, `PASSWORD`), se buscó en `git log -p` un valor de al menos 20 caracteres con `grep -c`; los cuatro conteos fueron 0. No se imprimieron coincidencias ni valores. Se revisó el diff y se enmendó el commit existente; no se hizo push.
+
+## Encargo 39. Plan de pruebas y documento de validación del Avance 9
+
+**Autor.** Asistente de IA, 13 de diciembre de 2026, a pedido de Diego. Rama `feature/avance9-validacion`.
+
+**Objetivo.** Preparar el plan de pruebas del flujo principal y la estructura de `docs/validacion.md`, para que el equipo ejecute las pruebas antes de las sesiones y registre después solo lo observado.
+
+**Instrucción entregada.**
+- Contexto: enunciado del Avance 9, apuntes 7.1 y 7.2, `docs/historias.md`, `docs/prueba-usuarios.md`, `docs/poc-supabase.md`, `supabase/seed_poc.sql` y `prototipo/js/app.js`.
+- Intención: una tabla de cuatro columnas con tres filas por criterio de aceptación (flujo completo, error y caso límite), y un documento de validación con los cuatro datos de cada hallazgo, la reunión con quien decide, MoSCoW, iteración y retroalimentación.
+- Restricciones: no inventar resultados, participantes ni hallazgos; dejar vacío lo que depende de las sesiones; usar los textos exactos de los botones y mensajes del prototipo; no cambiar código.
+- Verificación pedida: contrastar cada botón y mensaje con `prototipo/js/app.js` y `docs/poc-supabase.md`, y los datos con `supabase/seed_poc.sql`.
+
+**Respuesta obtenida.**
+- `docs/pruebas.md` con 15 pruebas (P01 a P15), registro de fallas con sus tres categorías y la definición de terminado. Control de permisos marcado como **No cumple**, porque no hay inicio de sesión.
+- `docs/validacion.md` con las tareas y umbrales del Avance 6 y las tablas vacías para participantes, reunión, hallazgos, MoSCoW, iteración y retroalimentación.
+- Una sección del README con las historias del flujo principal, la dirección publicada y lo que queda fuera.
+
+**Qué se aceptó y qué se corrigió.**
+- En la primera versión de P07 faltaba un paso: el formulario se abre con **Registrar cambio** y se guarda con **Guardar cambio**. Se corrigió al revisar `app.js`.
+- Una plantilla de Issue en `.github/ISSUE_TEMPLATE/` no se pudo escribir desde la herramienta; los Issues se crean con los seis datos escritos a mano.
+- Diego decidió usar este docs/pruebas.md como única versión del plan, para que Bastián marque los estados ahí y no en otro archivo. Creó el tablero «Avance 9 · Mejoras» en GitHub Projects con los campos MoSCoW, Categoría y Hallazgo, y aprobó el PR #38, que quita del prototipo la pista «edita el listado para probar un error» antes de las sesiones. Las secciones 3 a 8 de docs/validacion.md quedan vacías a propósito hasta que existan sesiones reales.
+
+**Cómo se verificó.** Se buscaron en `prototipo/js/app.js` los textos «Cargar pedido», «productos detectados», «Validar», «Corrige N productos para continuar», «Registrar cambio», «Guardar cambio», «Cambiado por», «Preparar guía», «N.º interno» y «Lista para pasar al ERP». Los mensajes de error se tomaron de la tabla de `docs/poc-supabase.md`. Se comprobó en `supabase/seed_poc.sql` que la orden 3001 tiene 4 productos y que la 3002 trae `SD-63A20-9999`.
