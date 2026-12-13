@@ -236,7 +236,7 @@
 
       return migas('p1') +
         '<h1 id="titulo" tabindex="-1">Cargar pedido</h1>' +
-        '<p class="ayuda-pantalla">Datos de ejemplo: edita el listado para probar un error.</p>' +
+        '<p class="ayuda-pantalla">Datos de ejemplo.</p>' +
         avisosHtml() +
         '<form id="form-carga" novalidate>' +
           '<div class="campo"><label for="orden">Orden</label>' +
