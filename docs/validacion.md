@@ -24,8 +24,8 @@ Reglas de cada sesión:
 - Antes de cada sesión se presiona **Reiniciar demo** y se comprueba que las órdenes 3001 y 3002 están sin cambios.
 - Quien facilita solo lee el escenario. No explica cómo hacer la tarea ni responde dudas sobre la pantalla.
 - Entre una sesión y otra no se publica ningún cambio.
-- Consentimiento firmado (plantilla del curso, dos ejemplares) y grabación de pantalla y voz. Sin consentimiento no hay sesión.
-- La grabación y el consentimiento van a la subcarpeta del grupo en el Drive del curso. **Nada de eso se sube al repositorio.** Aquí cada persona es «Participante N».
+- Consentimiento firmado por el participante y por un representante del equipo, en dos ejemplares: uno queda con el participante y otro con el equipo. Se usa la plantilla de consentimiento del curso, adaptada al Equipo N.º 6 (nombre del prototipo, tareas con datos ficticios y grabación solo de pantalla y voz). Sin consentimiento firmado no hay sesión.
+- La grabación y el consentimiento se guardan en la subcarpeta «Grupo 6» de la carpeta de grabaciones y consentimientos del curso en Google Drive, con acceso restringido a cuentas institucionales de la USACH, nombrados solo con el código (por ejemplo, P01_grabacion y P01_consentimiento). **No se suben al repositorio ni se enlazan desde él.** Aquí cada persona es «Participante N».
 - El integrante del equipo que trabaja en la bodega del caso no facilita las sesiones con sus compañeros de trabajo.
 
 ## 3. Participantes
