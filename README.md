@@ -12,6 +12,28 @@ Una aplicación web que **genera automáticamente la guía de despacho o retiro*
 
 Indicador de éxito: porcentaje de guías emitidas sin errores y sin necesidad de rehacerlas.
 
+## Avance 9: MVP del flujo principal
+
+El MVP de esta etapa es **un solo flujo**: la acción de la prueba de concepto (Avance 7), con las validaciones del Avance 8, hasta cubrir las historias del Avance 4. Se valida sobre esta versión publicada: **https://bodega-poc.vercel.app**.
+
+| Paso | Historia | Quién lo hace | Qué hace |
+|---|---|---|---|
+| 1 | HU-02 · Cargar el listado del pedido | Jefe o subjefe de bodega | Pega los SKU del pedido de venta (de 1 a 60) |
+| 2 | HU-01 · Validar el pedido | Jefe o subjefe de bodega | Ve cada producto como ok, no disponible o no existe |
+| 3 | HU-03 · Registrar un cambio de último minuto | Supervisor de mantenimiento o jefe de bodega | Cambia un equipo por otro, con motivo obligatorio |
+| 4 | HU-04 · Ver los cambios destacados | Jefe o subjefe de bodega | Ve quién cambió qué y a qué hora; la línea anterior queda como no vigente |
+| 5 | HU-05 · Preparar la guía | Jefe o subjefe de bodega | Obtiene la guía solo con las líneas vigentes, lista para pasar al ERP |
+
+> [!WARNING]
+> **Fuera del alcance de esta versión** (decisión del equipo, no un olvido):
+> - **No hay inicio de sesión ni permisos por rol.** Cualquiera que abra la dirección puede usar la demo. La matriz de [docs/permisos.md](docs/permisos.md) es una especificación para una versión siguiente.
+> - No se consulta, cambia de estado ni anula una guía ya preparada ([docs/robustecimiento.md](docs/robustecimiento.md)).
+> - No se conecta con el ERP: la guía queda «lista para pasar al ERP» y se digita allá.
+> - Usa datos ficticios (órdenes 3001 y 3002) y una sola base compartida: se prueba de a una persona, con **Reiniciar demo** entre sesiones.
+> - La app de Streamlit (`src/`), el Dashboard y el portal no forman parte del flujo validado.
+
+Plan de pruebas y registro de fallas: [docs/pruebas.md](docs/pruebas.md) · Ronda de validación, hallazgos y mejoras: [docs/validacion.md](docs/validacion.md)
+
 Documentación del proyecto:
 
 - Avances de la Unidad 1 (caso de uso, maqueta, repositorio): [docs/unidad1](docs/unidad1)
@@ -33,6 +55,8 @@ Documentación del proyecto:
 - Kit para ejecutar la prueba (consentimiento, planilla, ensayo, plan de sesiones y regla de decisión): [docs/kit-prueba/](docs/kit-prueba/)
 - Línea base: cómo medir hoy una guía a mano y el indicador de éxito: [docs/linea-base.md](docs/linea-base.md)
 - Chequeo del prototipo en un celular real: [docs/checklist-celular.md](docs/checklist-celular.md)
+- Plan de pruebas del MVP y registro de fallas (Avance 9): [docs/pruebas.md](docs/pruebas.md)
+- Validación con usuarios, hallazgos y mejoras priorizadas (Avance 9): [docs/validacion.md](docs/validacion.md)
 
 ### Estructura del repositorio
 
