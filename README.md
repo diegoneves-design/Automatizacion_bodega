@@ -31,6 +31,7 @@ El MVP de esta etapa es **un solo flujo**: la acción de la prueba de concepto (
 > - No se conecta con el ERP: la guía queda «lista para pasar al ERP» y se digita allá.
 > - Usa datos ficticios (órdenes 3001 y 3002) y una sola base compartida: se prueba de a una persona, con **Reiniciar demo** entre sesiones.
 > - La app de Streamlit (`src/`), el Dashboard y el portal no forman parte del flujo validado.
+> - La pestaña **Dashboard** del prototipo no carga en esta versión publicada (muestra «problema del sistema»).
 
 Plan de pruebas y registro de fallas: [docs/pruebas.md](docs/pruebas.md) · Ronda de validación, hallazgos y mejoras: [docs/validacion.md](docs/validacion.md)
 

@@ -45,9 +45,9 @@ Cada falla se registra como Issue en GitHub con la plantilla **Falla encontrada*
 
 | Issue | Fila del plan | Qué falla | Severidad (bloquea, entorpece o estético) | Categoría | Estado |
 |---|---|---|---|---|---|
-| [#40](https://github.com/diegoneves-design/Automatizacion_bodega/issues/40) | P12 | Al volver a una orden con **Cargar pedido** (única forma de volver tras recargar) se borra el registro de cambios y la validación | Entorpece | Pendiente (propuesta, la confirma el equipo) | Abierto |
-| [#41](https://github.com/diegoneves-design/Automatizacion_bodega/issues/41) | Observada en P15 | El aviso «Esta orden ya tiene la guía preparada» sigue visible al cambiar a la orden 3002, que no tiene guía | Entorpece | Pendiente (propuesta) | Abierto |
-| [#42](https://github.com/diegoneves-design/Automatizacion_bodega/issues/42) | Observada en P02 | La orden 3002 muestra «(no se encuentra)» en `SD-63A20-9999` antes de validar | Entorpece (para la sesión) | Pendiente (propuesta) | Abierto |
+| [#40](https://github.com/diegoneves-design/Automatizacion_bodega/issues/40) | P12 | Al volver a una orden con **Cargar pedido** (única forma de volver tras recargar) se borra el registro de cambios y la validación | Entorpece | Pendiente → corregido antes de las sesiones | Cerrado y verificado (PR #44, `c9210d3`) |
+| [#41](https://github.com/diegoneves-design/Automatizacion_bodega/issues/41) | Observada en P15 | El aviso «Esta orden ya tiene la guía preparada» sigue visible al cambiar a la orden 3002, que no tiene guía | Entorpece | Pendiente | Corregido en PR #44 (`c9210d3`); **sin verificar** en el sitio publicado, sigue abierto |
+| [#42](https://github.com/diegoneves-design/Automatizacion_bodega/issues/42) | Observada en P02 | La orden 3002 muestra «(no se encuentra)» en `SD-63A20-9999` antes de validar | Entorpece (para la sesión) | Pendiente → corregido antes de las sesiones | Cerrado y verificado (PR #44, `c9210d3`) |
 | [#37](https://github.com/diegoneves-design/Automatizacion_bodega/issues/37) | Antes de la ejecución | El texto de ayuda de P1 explicaba cómo provocar el error | Entorpece | Corrección inmediata | Cerrado (PR #38, ya incluido en `c733441`) |
 
 **Categoría** (clase 7.2):
@@ -71,15 +71,23 @@ Resultados reales del 13 de diciembre de 2026 sobre `c733441`. La evidencia (cap
 - **P14.** Se intentó presionar el botón bloqueado: no hizo nada y la orden quedó `bloqueada` sin guía.
 - **P15.** El aviso exacto aparece ya al presionar **Cargar pedido** sobre la 3001 con guía, antes de llegar al botón de preparar; la base siguió con una sola guía.
 - **Orden de ejecución.** Para no contaminar estados no se siguió el orden numérico: P05, P06, P04, P03, P01, P11, P13, P15, P02, P14, P08, P07, P10, P09, P12.
-- **No ejecutado:** la sección 3 (Definición de terminado) no se modificó; la completa el equipo.
+- **No ejecutado:** la sección 3 (Definición de terminado) no se modificó en esa ejecución; la completó el equipo después (ver abajo).
+
+### Verificación posterior en un segundo equipo (Diego, 13 de diciembre de 2026)
+
+Notebook con Windows, Chrome en **ventana de incógnito**, sobre el sitio publicado. No es una segunda ejecución completa de P01 a P15: solo se repitieron las tareas de las sesiones y las filas afectadas por los arreglos.
+
+- **Sobre `c733441` (21:05 a 21:13):** T2 (orden 3002) completa hasta «Lista para pasar al ERP»; en la 3002, el cambio de `SD-63A20-9999` por `SD-63A20-0315` quedó registrado a las 21:10, hora de Chile (N.º interno 15231). **P03 repetida con el wifi apagado de verdad:** apareció el aviso de sin conexión, ningún producto quedó validado y al reconectar **Validar** funcionó.
+- **Sobre `c9210d3`, después del PR #44 (21:25 a 21:32):** T1 y T2 completas hasta «Lista para pasar al ERP» (cambio registrado a las 21:28; N.º interno 15230). **#42:** antes de validar, `SD-63A20-9999` muestra «— (aún sin validar)». **#40 / P12:** tras registrar el cambio, **Volver** muestra la lista vigente con `SD-63A20-0315`, y **Cargar pedido** conserva el cambio destacado con responsable, hora y motivo (21:29). Al terminar se presionó **Reiniciar demo**.
+- **Pendiente:** repetir P01 a P15 completas sobre `c9210d3` y verificar el #41 en el sitio publicado.
 
 ## 3. Definición de terminado
 
 | Condición | Cumple | Evidencia |
 |---|---|---|
-| Cumple los criterios de aceptación de HU-01 a HU-05 | | Filas P01 a P15 |
-| Plan de pruebas ejecutado sobre la versión publicada | | Este documento, con fecha y commit |
+| Cumple los criterios de aceptación de HU-01 a HU-05 | Sí, con nota | En `c733441` pasaron 14 de 15; P12 falló (#40). En `c9210d3` P12 pasa (verificación posterior). Las otras 14 filas no se repitieron completas sobre `c9210d3` |
+| Plan de pruebas ejecutado sobre la versión publicada | Sí | 13 de diciembre de 2026 sobre `c733441` (Bastián), más la verificación posterior sobre `c9210d3` (Diego) |
 | Estados de carga y error resueltos | Sí | «Cargando las órdenes…», avisos junto a cada campo y aviso sin conexión ([docs/poc-supabase.md](poc-supabase.md), sección 2) |
 | Control de permisos | **No** | No hay inicio de sesión ni permisos por rol. La matriz de [docs/permisos.md](permisos.md) es una especificación. Se declara como limitación conocida en el README |
-| Despliegue operativo | | https://bodega-poc.vercel.app abre en incógnito y en un equipo ajeno |
-| Sin fallas que impidan completar el flujo principal | | Registro de fallas: ninguna con categoría «corrección inmediata» abierta |
+| Despliegue operativo | Sí | https://bodega-poc.vercel.app abre en incógnito en un equipo distinto al de quien ejecutó el plan. La pestaña Dashboard no carga (fuera del flujo validado; ver README) |
+| Sin fallas que impidan completar el flujo principal | Sí | Ninguna falla abierta impide llegar a «Lista para pasar al ERP». #41 entorpece y sigue abierto |
