@@ -1004,3 +1004,28 @@ Lo hizo Oscar Ynchaustegui el 2026-11-22, con Claude. Lo revisa Sebastián Carmo
 - Diego decidió usar este docs/pruebas.md como única versión del plan, para que Bastián marque los estados ahí y no en otro archivo. Creó el tablero «Avance 9 · Mejoras» en GitHub Projects con los campos MoSCoW, Categoría y Hallazgo, y aprobó el PR #38, que quita del prototipo la pista «edita el listado para probar un error» antes de las sesiones. Las secciones 3 a 8 de docs/validacion.md quedan vacías a propósito hasta que existan sesiones reales.
 
 **Cómo se verificó.** Se buscaron en `prototipo/js/app.js` los textos «Cargar pedido», «productos detectados», «Validar», «Corrige N productos para continuar», «Registrar cambio», «Guardar cambio», «Cambiado por», «Preparar guía», «N.º interno» y «Lista para pasar al ERP». Los mensajes de error se tomaron de la tabla de `docs/poc-supabase.md`. Se comprobó en `supabase/seed_poc.sql` que la orden 3001 tiene 4 productos y que la 3002 trae `SD-63A20-9999`.
+
+## Encargo 40. Consolidar las fichas de sesión y proponer la priorización
+
+**Autor.** Asistente de IA, 14 de diciembre de 2026, a pedido de Diego. Rama `feature/avance9-sesiones`.
+
+**Objetivo.** Pasar las cinco fichas de sesión a `docs/validacion.md`: participantes, resultados frente a los umbrales, hallazgos, MoSCoW, iteración y retroalimentación.
+
+**Instrucción entregada.**
+- Contexto: las fichas de P01 a P05, llenadas por quienes facilitaron viendo sus grabaciones; enunciado del Avance 9; umbrales del Avance 6; Issues #37, #40, #41 y #42.
+- Intención: contar contra los umbrales, separar lo que cada participante hizo de lo que dijo y declarar como hallazgo solo lo observado en 3 o más.
+- Restricciones: sin nombres ni empresas; no completar datos de memoria («sin dato»); no inventar la reunión con quien decide; la IA no ve las grabaciones (lo impide el consentimiento).
+- Verificación pedida: cada número de `validacion.md` debe salir de una ficha, y cada conteo debe recalcularse a mano.
+
+**Respuesta obtenida.** Las secciones 3 a 8 de `validacion.md`, la verificación posterior en `docs/pruebas.md` y una línea en el README sobre el Dashboard.
+
+**Qué se aceptó y qué se corrigió.**
+- Con una captura del video de P05, la IA advirtió que la orden 3002 ya traía un cambio de una sesión anterior (no se reinició la demo). El equipo lo confirmó y la T2 de P05 se declaró no válida.
+- La IA propuso tratar como posible falla del sistema que P03 eligiera `ST-0042`, que ya estaba en el pedido. El video mostró que la app lo rechazó («Ese equipo ya está en el pedido. Elige otro.»), así que quedó como observación y no como falla.
+- La IA advirtió que los tiempos «2:81» y «8:82» no existen; el de P02 quedó como «sin dato exacto». El tiempo de la T2 de P05 no se usa porque la tarea no fue válida.
+- El equipo decidió no registrar una observación del facilitador de P01 o P02 que no quedó en la grabación, porque no tiene minuto que la respalde.
+- El participante 1 figuraba como bodeguero; Diego lo corrigió a encargado de bodega.
+- Diego: revisó cada número de validacion.md contra las fichas y confirmó la fecha de las sesiones.
+
+**Cómo se verificó.** Se recalcularon a mano los conteos de la sección 3 contra las cinco fichas (T1: 3 de 5; T2, detección: 3 de 4; T2, completa en menos de 5 minutos: 1 de 4 confirmada) y se revisó que ninguna observación aparezca en 3 o más participantes.
+
